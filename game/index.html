@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — a tiny turn-based tactics campaign</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="title-block">
+      <h1>Emberfall Tactics</h1>
+      <p id="battleTitle" class="battle-title">Battle I — Cinderwood Ford</p>
+    </div>
+    <div class="objective-block">
+      <span class="objective-label">Objective</span>
+      <p id="objectiveText">Defeat every raider at the ford</p>
+    </div>
+    <div class="status-block">
+      <span id="roundText">Round 1</span>
+      <span id="enemyCount">Enemies left: 6</span>
+      <span id="phaseText" class="phase-text">Your move</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-wrap">
+      <canvas id="boardCanvas" width="864" height="576" aria-label="Tactics board"></canvas>
+      <p id="hintText" class="hint">Blue tiles: move range. Red tiles: attack range. Hover an enemy for the forecast.</p>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Turn order <span class="panel-note">(SPD — fastest first)</span></h2>
+        <div id="turnOrder" class="turn-order"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Unit</h2>
+        <div id="unitCard" class="unit-card"></div>
+        <div class="action-row">
+          <button id="attackBtn" type="button">⚔ Attack <kbd>F</kbd></button>
+          <button id="abilityBtn" type="button">★ Ability <kbd>1</kbd></button>
+          <button id="waitBtn" type="button">Wait <kbd>3</kbd></button>
+        </div>
+        <div class="action-row">
+          <button id="endTurnBtn" type="button">End turn <kbd>E</kbd></button>
+          <button id="undoBtn" type="button">Undo move <kbd>U</kbd></button>
+          <button id="muteBtn" type="button">Sound: on <kbd>M</kbd></button>
+        </div>
+        <div class="action-row">
+          <button id="nextBtn" type="button" class="primary" hidden>Next battle →</button>
+          <button id="restartBtn" type="button">Restart battle</button>
+        </div>
+      </section>
+
+      <section class="panel forecast-panel">
+        <h2>Combat forecast</h2>
+        <div id="forecastPanel" class="forecast"></div>
+      </section>
+
+      <section class="panel log-panel">
+        <h2>Battle log</h2>
+        <ol id="battleLog" class="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="controls">
+    <span><strong>Mouse</strong> hover = forecast · click = move / target / confirm</span>
+    <span><strong>WASD / arrows</strong> cursor · <strong>Enter</strong> confirm · <strong>Esc</strong> cancel</span>
+    <span><strong>Tab</strong> cycle targets · <strong>E</strong> end turn · <strong>U</strong> undo move</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
